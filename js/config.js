@@ -2,17 +2,18 @@
 // CẤU HÌNH API - THAY ĐỔI SAU KHI DEPLOY
 // ============================================
 const CONFIG = {
+  // URL Web App của bạn (Nhớ có /exec ở cuối)
   API_URL: 'https://script.google.com/macros/s/AKfycbxU1fImO6FsPelgyQ1OMVDXJSa6EzRGBf-gvFHv0bgeIU3AaYpeKqTb3yQflz5A508G/exec',
+  
   SITE_NAME: 'TechTools',
-  VERSION: '2.0.0'
+  VERSION: '2.0.0',
+  
+  // Token tự động lấy từ localStorage (lưu sau khi login)
+  get ADMIN_TOKEN() {
+    return localStorage.getItem('techtools_token') || '';
+  }
 };
 
-// Load token từ localStorage (nhập 1 lần trong admin)
-CONFIG.ADMIN_TOKEN = localStorage.getItem('techtools_token') || '';
-
-// ============================================
-// API HELPER
-// ============================================
 const API = {
   async get(action, params = {}) {
     const query = new URLSearchParams({ action, ...params }).toString();
@@ -26,16 +27,20 @@ const API = {
     const body = { action, ...data };
     if (withToken) body.token = CONFIG.ADMIN_TOKEN;
 
+    // Dùng text/plain để tránh lỗi CORS của Apps Script
     const res = await fetch(CONFIG.API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
     });
+    
     const json = await res.json();
     if (json.error) throw new Error(json.error);
     return json.data;
   }
 };
+
+// Các hàm Utils giữ nguyên như cũ...
 
 // ============================================
 // UTILS
