@@ -10,14 +10,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function bindLogin() {
+  // Trong admin.js
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const password = document.getElementById('passwordInput').value;
     try {
-      await API.post('login', { password });
+      // Login thường
+      const res = await API.post('login', { password });
+      // Lưu token vào localStorage
+      localStorage.setItem('techtools_token', res.token);
+      CONFIG.ADMIN_TOKEN = res.token;
       sessionStorage.setItem(AUTH_KEY, 'true');
       showAdminPanel();
-      Utils.showToast('Đăng nhập thành công!');
     } catch (err) {
       Utils.showToast('Sai mật khẩu!', 'error');
     }
