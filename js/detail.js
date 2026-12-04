@@ -3,7 +3,7 @@ let softwareId = null;
 document.addEventListener('DOMContentLoaded', async () => {
   softwareId = Utils.getQueryParam('id');
   if (!softwareId) {
-    document.getElementById('detailPage').innerHTML = '<div class="container"><div class="error-state"><h2>Không tìm thấy phần mềm</h2><a href="index.html" class="btn btn-primary">Về trang chủ</a></div></div>';
+    document.getElementById('detailPage').innerHTML = '<div class="container"><div class="error-state"><h2>Không tìm thấy phần mềm</h2><a href="index.html" class="btn btn-primary" style="margin-top:20px;">Về trang chủ</a></div></div>';
     return;
   }
   await loadDetail();
@@ -20,6 +20,7 @@ async function loadDetail() {
     const rating = Number(item.rating_avg) || 0;
     const ratingCount = Number(item.rating_count) || 0;
 
+    // Cấu trúc HTML chuẩn, khớp với file CSS mới
     document.getElementById('detailPage').innerHTML = `
       <div class="container">
         <div class="detail-header">
@@ -35,8 +36,8 @@ async function loadDetail() {
                 <span>${rating.toFixed(1)} (${ratingCount} đánh giá)</span>
               </span>
             </div>
-            <div class="software-tags">
-              ${tags.map(t => `<span class="tag">${Utils.escapeHtml(t.trim())}</span>`).join('')}
+            <div class="software-tags" style="margin-bottom:16px;">
+              ${tags.map(t => `<span class="tag" style="background:rgba(255,255,255,0.1); color:white; padding:4px 10px; border-radius:20px; font-size:12px; margin-right:6px;">${Utils.escapeHtml(t.trim())}</span>`).join('')}
             </div>
             <p class="detail-desc">${Utils.escapeHtml(item.description)}</p>
           </div>
@@ -55,9 +56,9 @@ async function loadDetail() {
         <div class="detail-grid">
           <div class="detail-section">
             <h2><i class="fas fa-star"></i> Đánh giá phần mềm</h2>
-            <div class="rating-section">
-              <p>Bạn thấy phần mềm này thế nào?</p>
-              <div class="star-rating" id="starRating">
+            <div class="rating-section" style="text-align:center; padding: 20px 0;">
+              <p style="color:var(--text-muted); margin-bottom:12px;">Bạn thấy phần mềm này thế nào?</p>
+              <div class="star-rating" id="starRating" style="justify-content:center;">
                 ${[1,2,3,4,5].map(i => `<i class="fas fa-star" data-value="${i}"></i>`).join('')}
               </div>
             </div>
@@ -67,11 +68,11 @@ async function loadDetail() {
             <h2><i class="fas fa-comments"></i> Bình luận</h2>
             <form id="commentForm" class="comment-form">
               <input type="text" name="name" placeholder="Tên của bạn (không bắt buộc)" maxlength="50">
-              <textarea name="content" placeholder="Chia sẻ cảm nhận của bạn..." required maxlength="500"></textarea>
-              <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Gửi bình luận</button>
+              <textarea name="content" placeholder="Chia sẻ cảm nhận của bạn..." required maxlength="500" rows="3"></textarea>
+              <button type="submit" class="btn btn-primary" style="align-self:flex-start;"><i class="fas fa-paper-plane"></i> Gửi bình luận</button>
             </form>
             <div id="commentsList" class="comments-list">
-              <div class="loading-skeleton" style="height:80px;margin-bottom:12px;"></div>
+              <div class="loading-skeleton" style="height:80px;margin-bottom:12px; border-radius:12px;"></div>
             </div>
           </div>
         </div>
@@ -80,7 +81,7 @@ async function loadDetail() {
 
     bindRatingStars();
   } catch (err) {
-    document.getElementById('detailPage').innerHTML = `<div class="container"><div class="error-state"><h2>Lỗi: ${err.message}</h2><a href="index.html" class="btn btn-primary">Về trang chủ</a></div></div>`;
+    document.getElementById('detailPage').innerHTML = `<div class="container"><div class="error-state"><h2>Lỗi: ${err.message}</h2><a href="index.html" class="btn btn-primary" style="margin-top:20px;">Về trang chủ</a></div></div>`;
   }
 }
 
