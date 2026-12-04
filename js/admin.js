@@ -10,29 +10,29 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function bindLogin() {
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  const loginForm = document.getElementById('loginForm');
+  if (!loginForm) return;
+
+  loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const password = document.getElementById('passwordInput').value;
-    
+    const passwordInput = document.getElementById('passwordInput');
+    const password = passwordInput.value;
+
     try {
-      // Gọi API login
+      // Gọi API
       const result = await API.post('login', { password });
       
-      // Nếu thành công, Backend trả về token
-      // Lưu token vào localStorage để dùng cho các request sau
+      // Lưu token nhận được vào ổ cứng trình duyệt
       localStorage.setItem('techtools_token', result.token);
-      
-      // Gán token vào CONFIG để API.post tự động gửi kèm
-      CONFIG.ADMIN_TOKEN = result.token;
-      
-      // Lưu trạng thái đăng nhập
       sessionStorage.setItem(AUTH_KEY, 'true');
       
       showAdminPanel();
       Utils.showToast('Đăng nhập thành công!');
+      
     } catch (err) {
-      // Hiển thị lỗi chi tiết từ backend (ví dụ: Sai mật khẩu)
-      Utils.showToast(err.message || 'Đăng nhập thất bại!', 'error');
+      console.error("Lỗi login:", err);
+      Utils.showToast(err.message || 'Sai mật khẩu!', 'error');
+      passwordInput.value = ''; // Xóa trắng ô mật khẩu
     }
   });
 }
