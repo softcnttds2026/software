@@ -2,7 +2,7 @@
 // CẤU HÌNH API - THAY ĐỔI SAU KHI DEPLOY
 // ============================================
 const CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/xxx/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycbxU1fImO6FsPelgyQ1OMVDXJSa6EzRGBf-gvFHv0bgeIU3AaYpeKqTb3yQflz5A508G/exec',
   SITE_NAME: 'TechTools',
   VERSION: '2.0.0'
 };
