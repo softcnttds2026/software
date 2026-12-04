@@ -2,15 +2,13 @@
 // CẤU HÌNH API - THAY ĐỔI SAU KHI DEPLOY
 // ============================================
 const CONFIG = {
-  // URL Web App sau khi deploy Apps Script
-  API_URL: 'https://script.google.com/macros/s/AKfycbxU1fImO6FsPelgyQ1OMVDXJSa6EzRGBf-gvFHv0bgeIU3AaYpeKqTb3yQflz5A508G/exec',
-  
-  // Token admin (khớp với CONFIG.ADMIN_TOKEN trong Code.gs)
-  ADMIN_TOKEN: 'Dmt318606Dmt341301952',
-  
+  API_URL: 'https://script.google.com/macros/s/xxx/exec',
   SITE_NAME: 'TechTools',
   VERSION: '2.0.0'
 };
+
+// Load token từ localStorage (nhập 1 lần trong admin)
+CONFIG.ADMIN_TOKEN = localStorage.getItem('techtools_token') || '';
 
 // ============================================
 // API HELPER
