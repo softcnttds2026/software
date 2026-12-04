@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - TechTools</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="login-icon"><i class="fas fa-lock"></i></div>
+            <h1>Admin Login</h1>
+            <p>Đăng nhập để quản lý phần mềm</p>
+            <form id="loginForm">
+                <input type="password" id="passwordInput" placeholder="Nhập mật khẩu admin" required>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+            </form>
+            <p class="login-hint">Mật khẩu được cấu hình trong file config.js</p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel" style="display:none;">
+        <aside class="admin-sidebar">
+            <a href="index.html" class="logo"><i class="fas fa-cube"></i><span>TechTools</span></a>
+            <nav>
+                <a href="#" class="active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="#" data-tab="software"><i class="fas fa-cube"></i> Phần mềm</a>
+                <a href="#" data-tab="add"><i class="fas fa-plus-circle"></i> Thêm mới</a>
+                <a href="#" data-tab="comments"><i class="fas fa-comments"></i> Bình luận</a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <span class="admin-user"><i class="fas fa-user-shield"></i> Administrator</span>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="tab-dashboard">
+                <div class="stats-grid" id="adminStats"></div>
+                <div class="card" style="margin-top:24px;">
+                    <h2>Phần mềm phổ biến</h2>
+                    <div id="topSoftware"></div>
+                </div>
+            </div>
+
+            <!-- Software Management -->
+            <div class="tab-content" id="tab-software">
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Danh sách phần mềm</h2>
+                        <button class="btn btn-primary" onclick="showTab('add')"><i class="fas fa-plus"></i> Thêm mới</button>
+                    </div>
+                    <div id="softwareTable"></div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Software -->
+            <div class="tab-content" id="tab-add">
+                <div class="card">
+                    <h2 id="formTitle">Thêm phần mềm mới</h2>
+                    <form id="softwareForm" class="admin-form">
+                        <input type="hidden" name="id">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Tên phần mềm *</label>
+                                <input type="text" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phiên bản</label>
+                                <input type="text" name="version" placeholder="v1.0.0">
+                            </div>
+                            <div class="form-group">
+                                <label>Danh mục *</label>
+                                <select name="category" required>
+                                    <option value="dev">Lập trình</option>
+                                    <option value="system">Hệ thống</option>
+                                    <option value="security">Bảo mật</option>
+                                    <option value="design">Đồ họa</option>
+                                    <option value="utility">Tiện ích</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tags (phân cách dấu phẩy)</label>
+                                <input type="text" name="tags" placeholder="Editor, Free, Microsoft">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Mô tả *</label>
+                            <textarea name="description" rows="3" required></textarea>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>File cài đặt *</label>
+                                <input type="file" id="fileInput" accept=".exe,.msi,.zip,.rar,.dmg,.apk">
+                                <input type="hidden" name="file_url">
+                                <input type="hidden" name="file_id">
+                                <input type="hidden" name="file_size">
+                                <div class="upload-progress" id="fileProgress" style="display:none;">
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <small>Đang upload... <span class="progress-text">0%</span></small>
+                                </div>
+                                <small class="upload-status" id="fileStatus"></small>
+                            </div>
+                            <div class="form-group">
+                                <label>Icon (tuỳ chọn)</label>
+                                <input type="file" id="iconInput" accept="image/*">
+                                <input type="hidden" name="icon_url">
+                                <div id="iconPreview" class="icon-preview"></div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()"><i class="fas fa-times"></i> Hủy</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Comments Moderation -->
+            <div class="tab-content" id="tab-comments">
+                <div class="card">
+                    <h2>Quản lý bình luận</h2>
+                    <div id="commentsTable"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

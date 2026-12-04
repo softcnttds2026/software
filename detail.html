@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết phần mềm - TechTools</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo"><i class="fas fa-cube"></i><span>TechTools</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="index.html#software">Phần mềm</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay lại</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="detail-page" id="detailPage">
+        <div class="container">
+            <div class="loading-skeleton loading-detail"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border:none;padding-top:0;">
+                <p>&copy; 2024 TechTools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-icon"><i class="fas fa-download"></i></div>
+            <h3 id="modalTitle">Đang chuẩn bị tải...</h3>
+            <p id="modalDesc">Vui lòng chờ trong giây lát</p>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>
