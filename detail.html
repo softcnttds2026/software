@@ -2,34 +2,38 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chi tiết phần mềm - TechTools</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <nav class="navbar">
-            <a href="index.html" class="logo"><i class="fas fa-cube"></i><span>TechTools</span></a>
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-cube"></i></div>
+                <span>TechTools</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="index.html">Trang chủ</a></li>
                 <li><a href="index.html#software">Phần mềm</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay lại</a>
+                <a href="index.html" class="btn btn-secondary" style="padding: 10px 20px;"><i class="fas fa-arrow-left"></i> Quay lại</a>
             </div>
         </nav>
     </header>
 
+    <!-- Đã sửa lại khung chứa để JS render không bị lỗi -->
     <main class="detail-page" id="detailPage">
         <div class="container">
-            <div class="loading-skeleton loading-detail"></div>
+            <div class="loading-skeleton" style="height: 400px; border-radius: 24px;"></div>
         </div>
     </main>
 
     <footer class="footer">
         <div class="container">
-            <div class="footer-bottom" style="border:none;padding-top:0;">
+            <div class="footer-bottom" style="border:none; padding-top:0;">
                 <p>&copy; 2024 TechTools. All rights reserved.</p>
             </div>
         </div>
@@ -38,7 +42,7 @@
     <div class="modal" id="downloadModal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <div class="modal-icon"><i class="fas fa-download"></i></div>
+            <div class="modal-icon"><i class="fas fa-cloud-download-alt"></i></div>
             <h3 id="modalTitle">Đang chuẩn bị tải...</h3>
             <p id="modalDesc">Vui lòng chờ trong giây lát</p>
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>

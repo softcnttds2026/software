@@ -13,7 +13,7 @@
     <header class="header">
         <nav class="navbar">
             <a href="index.html" class="logo">
-                <i class="fas fa-cube"></i>
+                <div class="logo-icon"><i class="fas fa-cube"></i></div>
                 <span>TechTools</span>
             </a>
             <ul class="nav-links">
@@ -34,31 +34,84 @@
         </nav>
     </header>
 
+    <!-- Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
     <!-- Hero -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <span class="badge">🚀 Kho phần mềm chất lượng cao</span>
-            <h1>Tải Phần Mềm <span class="gradient-text">Tiện Ích CNTT</span> Miễn Phí</h1>
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Kho phần mềm chất lượng cao 2024
+            </div>
+            <h1>Tải Phần Mềm <br><span class="gradient-text">Tiện Ích CNTT</span> Miễn Phí</h1>
             <p>Kho phần mềm tiện ích dành cho lập trình viên, IT và người dùng máy tính. An toàn, nhanh chóng, không quảng cáo.</p>
+            
             <div class="hero-buttons">
                 <a href="#software" class="btn btn-primary">
-                    <i class="fas fa-download"></i> Khám phá ngay
+                    Khám phá ngay <i class="fas fa-arrow-right"></i>
                 </a>
                 <a href="#about" class="btn btn-secondary">
-                    <i class="fas fa-info-circle"></i> Tìm hiểu thêm
+                    <i class="fas fa-play-circle"></i> Tìm hiểu thêm
                 </a>
             </div>
+
             <div class="hero-stats" id="heroStats">
-                <div class="stat"><h3>...</h3><p>Phần mềm</p></div>
-                <div class="stat"><h3>...</h3><p>Lượt tải</p></div>
-                <div class="stat"><h3>100%</h3><p>Miễn phí</p></div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                    <div class="stat-info">
+                        <h3>...</h3>
+                        <p>Phần mềm</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-cloud-download-alt"></i></div>
+                    <div class="stat-info">
+                        <h3>...</h3>
+                        <p>Lượt tải</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-shield-check"></i></div>
+                    <div class="stat-info">
+                        <h3>100%</h3>
+                        <p>An toàn</p>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="hero-image">
-            <div class="floating-card card-1"><i class="fas fa-code"></i><span>VS Code</span></div>
-            <div class="floating-card card-2"><i class="fab fa-git-alt"></i><span>Git</span></div>
-            <div class="floating-card card-3"><i class="fas fa-database"></i><span>MySQL</span></div>
-            <div class="floating-card card-4"><i class="fab fa-docker"></i><span>Docker</span></div>
+
+        <div class="hero-visual">
+            <div class="glass-panel main-panel">
+                <div class="panel-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <div class="panel-search">techtools.com/search</div>
+                </div>
+                <div class="panel-body">
+                    <div class="panel-item">
+                        <div class="panel-icon bg-blue"><i class="fas fa-code"></i></div>
+                        <div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div>
+                        <i class="fas fa-download panel-dl"></i>
+                    </div>
+                    <div class="panel-item">
+                        <div class="panel-icon bg-green"><i class="fab fa-git-alt"></i></div>
+                        <div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div>
+                        <i class="fas fa-download panel-dl"></i>
+                    </div>
+                    <div class="panel-item">
+                        <div class="panel-icon bg-pink"><i class="fas fa-database"></i></div>
+                        <div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div>
+                        <i class="fas fa-download panel-dl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-badge badge-vscode"><i class="fas fa-code"></i></div>
+            <div class="floating-badge badge-git"><i class="fab fa-git-alt"></i></div>
+            <div class="floating-badge badge-docker"><i class="fab fa-docker"></i></div>
         </div>
     </section>
 
@@ -66,8 +119,8 @@
     <section class="categories" id="categories">
         <div class="container">
             <div class="section-header">
-                <h2>Danh Mục Phần Mềm</h2>
-                <p>Khám phá phần mềm theo nhu cầu của bạn</p>
+                <span class="section-subtitle">Danh mục</span>
+                <h2>Khám Phá Theo Nhu Cầu</h2>
             </div>
             <div class="category-grid" id="categoryGrid">
                 <!-- Dynamic -->
@@ -79,19 +132,23 @@
     <section class="software-section" id="software">
         <div class="container">
             <div class="section-header">
+                <span class="section-subtitle">Kho phần mềm</span>
                 <h2>Phần Mềm Nổi Bật</h2>
-                <p>Những phần mềm được tải nhiều nhất</p>
+                <p>Những phần mềm được tải nhiều nhất tháng này</p>
             </div>
-            <div class="sort-bar">
-                <span>Sắp xếp:</span>
-                <button class="sort-btn active" data-sort="downloads">Lượt tải</button>
-                <button class="sort-btn" data-sort="rating">Đánh giá</button>
-                <button class="sort-btn" data-sort="newest">Mới nhất</button>
+            
+            <div class="filter-bar">
+                <div class="sort-options">
+                    <button class="sort-btn active" data-sort="downloads"><i class="fas fa-fire"></i> Phổ biến</button>
+                    <button class="sort-btn" data-sort="rating"><i class="fas fa-star"></i> Đánh giá</button>
+                    <button class="sort-btn" data-sort="newest"><i class="fas fa-clock"></i> Mới nhất</button>
+                </div>
             </div>
+
             <div class="software-grid" id="softwareGrid">
-                <div class="loading-skeleton"></div>
-                <div class="loading-skeleton"></div>
-                <div class="loading-skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
             </div>
             <div class="no-results" id="noResults" style="display:none;">
                 <i class="fas fa-search"></i>
@@ -102,22 +159,31 @@
         </div>
     </section>
 
-    <!-- About -->
-    <section class="about" id="about">
+    <!-- About (Trust Section) -->
+    <section class="trust-section" id="about">
         <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>Tại Sao Chọn <span class="gradient-text">TechTools</span>?</h2>
-                    <p>Chúng tôi cung cấp kho phần mềm tiện ích chất lượng cao, được kiểm duyệt kỹ lưỡng trước khi đưa đến người dùng.</p>
-                    <div class="features">
-                        <div class="feature"><i class="fas fa-check-circle"></i><div><h4>An toàn 100%</h4><p>Tất cả phần mềm đều được quét virus</p></div></div>
-                        <div class="feature"><i class="fas fa-bolt"></i><div><h4>Tải nhanh</h4><p>Tốc độ tải xuống không giới hạn</p></div></div>
-                        <div class="feature"><i class="fas fa-gift"></i><div><h4>Hoàn toàn miễn phí</h4><p>Không phí ẩn, không quảng cáo</p></div></div>
-                        <div class="feature"><i class="fas fa-sync-alt"></i><div><h4>Luôn cập nhật</h4><p>Phiên bản mới nhất liên tục</p></div></div>
-                    </div>
+            <div class="trust-grid">
+                <div class="trust-content">
+                    <span class="section-subtitle">Về TechTools</span>
+                    <h2>Nơi công nghệ <br><span class="gradient-text">bắt đầu</span></h2>
+                    <p>Chúng tôi kiểm duyệt thủ công 100% phần mềm trước khi đưa lên hệ thống. Bạn không cần lo lắng về virus, mã độc hay quảng cáo rác.</p>
+                    <ul class="trust-list">
+                        <li><i class="fas fa-check-circle"></i> Không chứa Adware, Spyware</li>
+                        <li><i class="fas fa-check-circle"></i> Tốc độ tải xuống không giới hạn</li>
+                        <li><i class="fas fa-check-circle"></i> Link dự phòng Google Drive</li>
+                    </ul>
                 </div>
-                <div class="about-image">
-                    <div class="image-wrapper"><i class="fas fa-laptop-code"></i></div>
+                <div class="trust-cards">
+                    <div class="t-card">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Tốc độ ánh sáng</h4>
+                        <p>Server Google Drive đảm bảo tốc độ tải file tối đa.</p>
+                    </div>
+                    <div class="t-card">
+                        <i class="fas fa-lock"></i>
+                        <h4>Bảo mật tuyệt đối</h4>
+                        <p>Quét virus tự động bằng Google Safe Browsing.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -127,9 +193,12 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-col">
-                    <a href="index.html" class="logo"><i class="fas fa-cube"></i><span>TechTools</span></a>
-                    <p>Kho phần mềm tiện ích CNTT miễn phí, an toàn và chất lượng.</p>
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><i class="fas fa-cube"></i></div>
+                        <span>TechTools</span>
+                    </a>
+                    <p>Kho phần mềm tiện ích CNTT miễn phí, an toàn và chất lượng cho mọi người dùng.</p>
                     <div class="socials">
                         <a href="#"><i class="fab fa-facebook"></i></a>
                         <a href="#"><i class="fab fa-youtube"></i></a>
@@ -137,11 +206,36 @@
                         <a href="#"><i class="fab fa-telegram"></i></a>
                     </div>
                 </div>
-                <div class="footer-col"><h4>Danh mục</h4><ul><li><a href="#">Lập trình</a></li><li><a href="#">Hệ thống</a></li><li><a href="#">Bảo mật</a></li><li><a href="#">Đồ họa</a></li></ul></div>
-                <div class="footer-col"><h4>Hỗ trợ</h4><ul><li><a href="#">Hướng dẫn</a></li><li><a href="#">FAQ</a></li><li><a href="admin.html">Admin</a></li><li><a href="#">Báo lỗi</a></li></ul></div>
-                <div class="footer-col"><h4>Newsletter</h4><p>Nhận thông báo phần mềm mới</p><div class="newsletter"><input type="email" placeholder="Email của bạn"><button><i class="fas fa-paper-plane"></i></button></div></div>
+                <div class="footer-col">
+                    <h4>Danh mục</h4>
+                    <ul>
+                        <li><a href="#">Lập trình</a></li>
+                        <li><a href="#">Hệ thống</a></li>
+                        <li><a href="#">Bảo mật</a></li>
+                        <li><a href="#">Đồ họa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Hướng dẫn</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="admin.html">Admin</a></li>
+                        <li><a href="#">Báo lỗi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Đăng ký nhận tin</h4>
+                    <p>Nhận thông báo khi có phần mềm mới.</p>
+                    <form class="newsletter" onsubmit="event.preventDefault(); Utils.showToast('Đăng ký thành công!');">
+                        <input type="email" placeholder="Email của bạn" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
             </div>
-            <div class="footer-bottom"><p>&copy; 2024 TechTools. Made with <i class="fas fa-heart"></i> in Vietnam</p></div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechTools. Made with <i class="fas fa-heart"></i> in Vietnam</p>
+            </div>
         </div>
     </footer>
 
@@ -149,7 +243,7 @@
     <div class="modal" id="downloadModal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <div class="modal-icon"><i class="fas fa-download"></i></div>
+            <div class="modal-icon"><i class="fas fa-cloud-download-alt"></i></div>
             <h3 id="modalTitle">Đang chuẩn bị tải...</h3>
             <p id="modalDesc">Vui lòng chờ trong giây lát</p>
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
