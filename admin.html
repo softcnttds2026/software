@@ -4,131 +4,111 @@
     <meta charset="UTF-8">
     <title>Admin Panel - TechTools</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Thư viện xuất Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 </head>
 <body class="admin-body">
-
-    <!-- Login Screen -->
     <div class="login-screen" id="loginScreen">
         <div class="login-box">
             <div class="login-icon"><i class="fas fa-lock"></i></div>
             <h1>Admin Login</h1>
-            <p>Đăng nhập để quản lý phần mềm</p>
             <form id="loginForm">
                 <input type="password" id="passwordInput" placeholder="Nhập mật khẩu admin" required>
-                <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+                <button type="submit" class="btn btn-primary">Đăng nhập</button>
             </form>
-            <p class="login-hint">Mật khẩu được cấu hình trong file config.js</p>
         </div>
     </div>
 
-    <!-- Admin Panel -->
     <div class="admin-panel" id="adminPanel" style="display:none;">
         <aside class="admin-sidebar">
-            <a href="index.html" class="logo"><i class="fas fa-cube"></i><span>TechTools</span></a>
+            <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-cube"></i></div><span>TechTools</span></a>
             <nav>
                 <a href="#" class="active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
                 <a href="#" data-tab="software"><i class="fas fa-cube"></i> Phần mềm</a>
+                <a href="#" data-tab="users"><i class="fas fa-users"></i> Thành viên</a>
+                <a href="#" data-tab="webapps"><i class="fas fa-globe"></i> Web Apps</a>
                 <a href="#" data-tab="add"><i class="fas fa-plus-circle"></i> Thêm mới</a>
-                <a href="#" data-tab="comments"><i class="fas fa-comments"></i> Bình luận</a>
             </nav>
             <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
         </aside>
 
         <main class="admin-main">
-            <header class="admin-header">
-                <h1 id="pageTitle">Dashboard</h1>
-                <span class="admin-user"><i class="fas fa-user-shield"></i> Administrator</span>
-            </header>
+            <header class="admin-header"><h1 id="pageTitle">Dashboard</h1></header>
 
-            <!-- Dashboard Tab -->
             <div class="tab-content active" id="tab-dashboard">
                 <div class="stats-grid" id="adminStats"></div>
-                <div class="card" style="margin-top:24px;">
-                    <h2>Phần mềm phổ biến</h2>
-                    <div id="topSoftware"></div>
-                </div>
             </div>
 
-            <!-- Software Management -->
             <div class="tab-content" id="tab-software">
                 <div class="card">
                     <div class="card-head">
                         <h2>Danh sách phần mềm</h2>
-                        <button class="btn btn-primary" onclick="showTab('add')"><i class="fas fa-plus"></i> Thêm mới</button>
+                        <div style="display:flex; gap:10px;">
+                            <input type="text" id="searchSoftwareInput" placeholder="Tìm tên..." style="padding:10px; border-radius:8px; border:1px solid var(--border); background:rgba(0,0,0,0.2); color:white;">
+                            <button class="btn btn-secondary" onclick="exportData('software')"><i class="fas fa-file-export"></i> Xuất Excel</button>
+                        </div>
                     </div>
                     <div id="softwareTable"></div>
                 </div>
             </div>
 
-            <!-- Add/Edit Software -->
-            <div class="tab-content" id="tab-add">
+            <div class="tab-content" id="tab-users">
                 <div class="card">
-                    <h2 id="formTitle">Thêm phần mềm mới</h2>
-                    <form id="softwareForm" class="admin-form">
-                        <input type="hidden" name="id">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Tên phần mềm *</label>
-                                <input type="text" name="name" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Phiên bản</label>
-                                <input type="text" name="version" placeholder="v1.0.0">
-                            </div>
-                            <div class="form-group">
-                                <label>Danh mục *</label>
-                                <select name="category" required>
-                                    <option value="dev">Lập trình</option>
-                                    <option value="system">Hệ thống</option>
-                                    <option value="security">Bảo mật</option>
-                                    <option value="design">Đồ họa</option>
-                                    <option value="utility">Tiện ích</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Tags (phân cách dấu phẩy)</label>
-                                <input type="text" name="tags" placeholder="Editor, Free, Microsoft">
-                            </div>
+                    <div class="card-head">
+                        <h2>Danh sách Thành viên</h2>
+                        <div style="display:flex; gap:10px;">
+                            <input type="text" id="searchUserInput" placeholder="Tìm tên, email..." style="padding:10px; border-radius:8px; border:1px solid var(--border); background:rgba(0,0,0,0.2); color:white;">
+                            <button class="btn btn-secondary" onclick="exportData('users')"><i class="fas fa-file-export"></i> Xuất Excel</button>
                         </div>
-                        <div class="form-group">
-                            <label>Mô tả *</label>
-                            <textarea name="description" rows="3" required></textarea>
-                        </div>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>File cài đặt *</label>
-                                <input type="file" id="fileInput" accept=".exe,.msi,.zip,.rar,.dmg,.apk">
-                                <input type="hidden" name="file_url">
-                                <input type="hidden" name="file_id">
-                                <input type="hidden" name="file_size">
-                                <div class="upload-progress" id="fileProgress" style="display:none;">
-                                    <div class="progress-bar"><div class="progress-fill"></div></div>
-                                    <small>Đang upload... <span class="progress-text">0%</span></small>
-                                </div>
-                                <small class="upload-status" id="fileStatus"></small>
-                            </div>
-                            <div class="form-group">
-                                <label>Icon (tuỳ chọn)</label>
-                                <input type="file" id="iconInput" accept="image/*">
-                                <input type="hidden" name="icon_url">
-                                <div id="iconPreview" class="icon-preview"></div>
-                            </div>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
-                            <button type="button" class="btn btn-secondary" onclick="resetForm()"><i class="fas fa-times"></i> Hủy</button>
-                        </div>
-                    </form>
+                    </div>
+                    <div id="usersTable"></div>
                 </div>
             </div>
 
-            <!-- Comments Moderation -->
-            <div class="tab-content" id="tab-comments">
+            <div class="tab-content" id="tab-webapps">
                 <div class="card">
-                    <h2>Quản lý bình luận</h2>
-                    <div id="commentsTable"></div>
+                    <div class="card-head"><h2>Ứng dụng Web</h2><button class="btn btn-primary" onclick="document.getElementById('webAppForm').style.display='block'"><i class="fas fa-plus"></i> Thêm</button></div>
+                    <form id="webAppForm" style="display:none; margin-bottom:20px; background:rgba(0,0,0,0.2); padding:20px; border-radius:12px;">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Tên App</label><input type="text" name="name" required></div>
+                            <div class="form-group"><label>Đường dẫn HTML</label><input type="text" name="html_file" required placeholder="apps/ten-app/index.html"></div>
+                            <div class="form-group"><label>Quyền xem</label>
+                                <select name="permission">
+                                    <option value="all">Tất cả</option>
+                                    <option value="new">Thành viên mới</option>
+                                    <option value="pro">Pro</option>
+                                    <option value="vip">VIP</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Icon URL</label><input type="text" name="icon_url"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                    </form>
+                    <div id="webAppTable"></div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tab-add">
+                <div class="card">
+                    <h2>Thêm phần mềm mới</h2>
+                    <form id="softwareForm" class="admin-form">
+                        <input type="hidden" name="id">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Tên *</label><input type="text" name="name" required></div>
+                            <div class="form-group"><label>Phiên bản</label><input type="text" name="version" placeholder="v1.0.0"></div>
+                            <div class="form-group"><label>Danh mục</label><select name="category"><option value="dev">Lập trình</option><option value="system">Hệ thống</option><option value="security">Bảo mật</option><option value="design">Đồ họa</option><option value="utility">Tiện ích</option></select></div>
+                            <div class="form-group"><label>Tags</label><input type="text" name="tags"></div>
+                        </div>
+                        <div class="form-group"><label>Mô tả</label><textarea name="description" rows="2"></textarea></div>
+                        <div class="form-grid">
+                            <div class="form-group"><label>File cài đặt</label><input type="file" id="fileInput"><input type="hidden" name="file_url"><input type="hidden" name="file_id"><input type="hidden" name="file_size"><small id="fileStatus" style="color:var(--primary);"></small></div>
+                            <div class="form-group"><label>Icon</label><input type="file" id="iconInput" accept="image/*"><input type="hidden" name="icon_url"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                    </form>
                 </div>
             </div>
         </main>

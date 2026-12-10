@@ -1,17 +1,11 @@
-// ============================================
+// ============================================ API_URL: 'https://script.google.com/macros/s/AKfycbxU1fImO6FsPelgyQ1OMVDXJSa6EzRGBf-gvFHv0bgeIU3AaYpeKqTb3yQflz5A508G/exec',
 // CẤU HÌNH API - THAY ĐỔI SAU KHI DEPLOY
 // ============================================
 const CONFIG = {
-  // URL Web App của bạn (Nhớ có /exec ở cuối)
-  API_URL: 'https://script.google.com/macros/s/AKfycbxU1fImO6FsPelgyQ1OMVDXJSa6EzRGBf-gvFHv0bgeIU3AaYpeKqTb3yQflz5A508G/exec',
-  
+  API_URL: 'https://script.google.com/macros/s/AKfycbxU1fImO6FsPelgyQ1OMVDXJSa6EzRGBf-gvFHv0bgeIU3AaYpeKqTb3yQflz5A508G/exec', // Sửa URL này
   SITE_NAME: 'TechTools',
-  VERSION: '2.0.0',
-  
-  // Token tự động lấy từ localStorage (lưu sau khi login)
-  get ADMIN_TOKEN() {
-    return localStorage.getItem('techtools_token') || '';
-  }
+  VERSION: '3.0.0',
+  get ADMIN_TOKEN() { return localStorage.getItem('techtools_admin_token') || ''; }
 };
 
 const API = {
@@ -22,93 +16,63 @@ const API = {
     if (json.error) throw new Error(json.error);
     return json.data;
   },
-
   async post(action, data = {}, withToken = false) {
     const body = { action, ...data };
     if (withToken) body.token = CONFIG.ADMIN_TOKEN;
-
-    // Dùng text/plain để tránh lỗi CORS của Apps Script
     const res = await fetch(CONFIG.API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
     });
-    
     const json = await res.json();
     if (json.error) throw new Error(json.error);
     return json.data;
   }
 };
 
-// Các hàm Utils giữ nguyên như cũ...
-
-// ============================================
-// UTILS
-// ============================================
 const Utils = {
   formatNumber(n) {
     if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M+';
     if (n >= 1000) return (n / 1000).toFixed(1) + 'K+';
     return String(n);
   },
-
   escapeHtml(str) {
+    if (!str) return '';
     const div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
   },
-
   showToast(message, type = 'success') {
+    let container = document.getElementById('toastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toastContainer';
+      container.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;';
+      document.body.appendChild(container);
+    }
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
-    toast.innerHTML = `
-      <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
-      <span>${this.escapeHtml(message)}</span>
-    `;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.classList.add('show'), 10);
-    setTimeout(() => {
-      toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 300);
-    }, 3000);
+    toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i><span>${this.escapeHtml(message)}</span>`;
+    toast.style.cssText = `background:#18181b;color:white;padding:12px 20px;border-radius:8px;border-left:4px solid ${type === 'success' ? '#22c55e' : '#ef4444'};box-shadow:0 10px 30px rgba(0,0,0,0.5);display:flex;align-items:center;gap:10px;transform:translateX(120%);transition:0.3s;`;
+    container.appendChild(toast);
+    setTimeout(() => toast.style.transform = 'translateX(0)', 10);
+    setTimeout(() => { toast.style.transform = 'translateX(120%)'; setTimeout(() => toast.remove(), 300); }, 3000);
   },
-
-  getQueryParam(name) {
-    return new URLSearchParams(window.location.search).get(name);
-  },
-
-  // Chuyển File → Base64
+  getQueryParam(name) { return new URLSearchParams(window.location.search).get(name); },
   fileToBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => {
-        const base64 = reader.result.split(',')[1];
-        resolve(base64);
-      };
+      reader.onload = () => resolve(reader.result.split(',')[1]);
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
   },
-
-  getColorForCategory(category) {
-    const colors = {
-      dev: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-      system: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
-      security: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-      design: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-      utility: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
-    };
-    return colors[category] || colors.utility;
+  getColorForCategory(cat) {
+    const c = { dev: 'linear-gradient(135deg,#6366f1,#4f46e5)', system: 'linear-gradient(135deg,#06b6d4,#0891b2)', security: 'linear-gradient(135deg,#ef4444,#dc2626)', design: 'linear-gradient(135deg,#ec4899,#db2777)', utility: 'linear-gradient(135deg,#f59e0b,#d97706)' };
+    return c[cat] || c.utility;
   },
-
-  getIconForCategory(category) {
-    const icons = {
-      dev: 'fa-code',
-      system: 'fa-cogs',
-      security: 'fa-shield-alt',
-      design: 'fa-palette',
-      utility: 'fa-tools'
-    };
-    return icons[category] || 'fa-cube';
+  getIconForCategory(cat) {
+    const i = { dev: 'fa-code', system: 'fa-cogs', security: 'fa-shield-alt', design: 'fa-palette', utility: 'fa-tools' };
+    return i[cat] || 'fa-cube';
   }
 };

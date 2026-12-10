@@ -5,252 +5,141 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechTools - Kho Phần Mềm Tiện Ích CNTT</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
         <nav class="navbar">
-            <a href="index.html" class="logo">
-                <div class="logo-icon"><i class="fas fa-cube"></i></div>
-                <span>TechTools</span>
-            </a>
+            <a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-cube"></i></div><span>TechTools</span></a>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Trang chủ</a></li>
                 <li><a href="#software">Phần mềm</a></li>
-                <li><a href="#categories">Danh mục</a></li>
-                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#webapps">Ứng dụng Web</a></li>
             </ul>
             <div class="nav-actions">
-                <div class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Tìm kiếm phần mềm...">
-                </div>
-                <button class="menu-toggle" id="menuToggle">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Tìm kiếm..."></div>
+                <div id="authContainer"></div>
             </div>
         </nav>
     </header>
 
-    <!-- Background Blobs -->
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
-    <!-- Hero -->
-    <section class="hero" id="home">
+    <section class="hero">
         <div class="hero-content">
-            <div class="badge">
-                <span class="badge-dot"></span>
-                Kho phần mềm chất lượng cao 2024
-            </div>
-            <h1>Tải Phần Mềm <br><span class="gradient-text">Tiện Ích CNTT</span> Miễn Phí</h1>
-            <p>Kho phần mềm tiện ích dành cho lập trình viên, IT và người dùng máy tính. An toàn, nhanh chóng, không quảng cáo.</p>
-            
+            <div class="badge"><span class="badge-dot"></span> Nền tảng phần mềm & ứng dụng Web</div>
+            <h1>Tải Phần Mềm <br><span class="gradient-text">Tiện Ích CNTT</span></h1>
+            <p>Kho phần mềm và ứng dụng web dành cho lập trình viên, IT. An toàn, nhanh chóng, phân quyền thành viên.</p>
             <div class="hero-buttons">
-                <a href="#software" class="btn btn-primary">
-                    Khám phá ngay <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="#about" class="btn btn-secondary">
-                    <i class="fas fa-play-circle"></i> Tìm hiểu thêm
-                </a>
+                <a href="#software" class="btn btn-primary">Khám phá ngay <i class="fas fa-arrow-right"></i></a>
+                <a href="login.html" class="btn btn-secondary"><i class="fas fa-user"></i> Tham gia ngay</a>
             </div>
-
             <div class="hero-stats" id="heroStats">
-                <div class="stat-item">
-                    <div class="stat-icon"><i class="fas fa-box-open"></i></div>
-                    <div class="stat-info">
-                        <h3>...</h3>
-                        <p>Phần mềm</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon"><i class="fas fa-cloud-download-alt"></i></div>
-                    <div class="stat-info">
-                        <h3>...</h3>
-                        <p>Lượt tải</p>
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon"><i class="fas fa-shield-check"></i></div>
-                    <div class="stat-info">
-                        <h3>100%</h3>
-                        <p>An toàn</p>
-                    </div>
-                </div>
+                <div class="stat-item"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-info"><h3>...</h3><p>Phần mềm</p></div></div>
+                <div class="stat-item"><div class="stat-icon"><i class="fas fa-download"></i></div><div class="stat-info"><h3>...</h3><p>Lượt tải</p></div></div>
             </div>
         </div>
-
         <div class="hero-visual">
             <div class="glass-panel main-panel">
-                <div class="panel-header">
-                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                    <div class="panel-search">techtools.com/search</div>
-                </div>
+                <div class="panel-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><div class="panel-search">techtools.com</div></div>
                 <div class="panel-body">
-                    <div class="panel-item">
-                        <div class="panel-icon bg-blue"><i class="fas fa-code"></i></div>
-                        <div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div>
-                        <i class="fas fa-download panel-dl"></i>
-                    </div>
-                    <div class="panel-item">
-                        <div class="panel-icon bg-green"><i class="fab fa-git-alt"></i></div>
-                        <div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div>
-                        <i class="fas fa-download panel-dl"></i>
-                    </div>
-                    <div class="panel-item">
-                        <div class="panel-icon bg-pink"><i class="fas fa-database"></i></div>
-                        <div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div>
-                        <i class="fas fa-download panel-dl"></i>
-                    </div>
+                    <div class="panel-item"><div class="panel-icon bg-blue"><i class="fas fa-code"></i></div><div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div></div>
+                    <div class="panel-item"><div class="panel-icon bg-green"><i class="fas fa-globe"></i></div><div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div></div>
+                    <div class="panel-item"><div class="panel-icon bg-pink"><i class="fas fa-database"></i></div><div class="panel-info"><div class="line-title"></div><div class="line-desc"></div></div></div>
                 </div>
             </div>
-            <div class="floating-badge badge-vscode"><i class="fas fa-code"></i></div>
-            <div class="floating-badge badge-git"><i class="fab fa-git-alt"></i></div>
-            <div class="floating-badge badge-docker"><i class="fab fa-docker"></i></div>
         </div>
     </section>
 
-    <!-- Categories -->
-    <section class="categories" id="categories">
+    <!-- Ứng dụng Web -->
+    <section class="software-section" id="webapps" style="background: rgba(24,24,27,0.3);">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Danh mục</span>
-                <h2>Khám Phá Theo Nhu Cầu</h2>
+            <div class="section-header" style="text-align: left;">
+                <span class="section-subtitle">Tiện ích Web</span>
+                <h2>Ứng dụng chạy trực tiếp</h2>
             </div>
-            <div class="category-grid" id="categoryGrid">
-                <!-- Dynamic -->
-            </div>
+            <div class="software-grid" id="webAppGrid"></div>
         </div>
     </section>
 
-    <!-- Software List -->
+    <!-- Phần mềm -->
     <section class="software-section" id="software">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Kho phần mềm</span>
-                <h2>Phần Mềm Nổi Bật</h2>
-                <p>Những phần mềm được tải nhiều nhất tháng này</p>
-            </div>
-            
-            <div class="filter-bar">
-                <div class="sort-options">
-                    <button class="sort-btn active" data-sort="downloads"><i class="fas fa-fire"></i> Phổ biến</button>
-                    <button class="sort-btn" data-sort="rating"><i class="fas fa-star"></i> Đánh giá</button>
-                    <button class="sort-btn" data-sort="newest"><i class="fas fa-clock"></i> Mới nhất</button>
-                </div>
-            </div>
-
-            <div class="software-grid" id="softwareGrid">
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-                <div class="skeleton"></div>
-            </div>
-            <div class="no-results" id="noResults" style="display:none;">
-                <i class="fas fa-search"></i>
-                <h3>Không tìm thấy phần mềm</h3>
-                <p>Thử tìm với từ khóa khác</p>
-            </div>
-            <div class="pagination" id="pagination"></div>
+            <div class="section-header"><span class="section-subtitle">Kho phần mềm</span><h2>Phần Mềm Nổi Bật</h2></div>
+            <div class="software-grid" id="softwareGrid"></div>
         </div>
     </section>
-
-    <!-- About (Trust Section) -->
-    <section class="trust-section" id="about">
-        <div class="container">
-            <div class="trust-grid">
-                <div class="trust-content">
-                    <span class="section-subtitle">Về TechTools</span>
-                    <h2>Nơi công nghệ <br><span class="gradient-text">bắt đầu</span></h2>
-                    <p>Chúng tôi kiểm duyệt thủ công 100% phần mềm trước khi đưa lên hệ thống. Bạn không cần lo lắng về virus, mã độc hay quảng cáo rác.</p>
-                    <ul class="trust-list">
-                        <li><i class="fas fa-check-circle"></i> Không chứa Adware, Spyware</li>
-                        <li><i class="fas fa-check-circle"></i> Tốc độ tải xuống không giới hạn</li>
-                        <li><i class="fas fa-check-circle"></i> Link dự phòng Google Drive</li>
-                    </ul>
-                </div>
-                <div class="trust-cards">
-                    <div class="t-card">
-                        <i class="fas fa-bolt"></i>
-                        <h4>Tốc độ ánh sáng</h4>
-                        <p>Server Google Drive đảm bảo tốc độ tải file tối đa.</p>
-                    </div>
-                    <div class="t-card">
-                        <i class="fas fa-lock"></i>
-                        <h4>Bảo mật tuyệt đối</h4>
-                        <p>Quét virus tự động bằng Google Safe Browsing.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col brand-col">
-                    <a href="index.html" class="logo">
-                        <div class="logo-icon"><i class="fas fa-cube"></i></div>
-                        <span>TechTools</span>
-                    </a>
-                    <p>Kho phần mềm tiện ích CNTT miễn phí, an toàn và chất lượng cho mọi người dùng.</p>
-                    <div class="socials">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-github"></i></a>
-                        <a href="#"><i class="fab fa-telegram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h4>Danh mục</h4>
-                    <ul>
-                        <li><a href="#">Lập trình</a></li>
-                        <li><a href="#">Hệ thống</a></li>
-                        <li><a href="#">Bảo mật</a></li>
-                        <li><a href="#">Đồ họa</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Hỗ trợ</h4>
-                    <ul>
-                        <li><a href="#">Hướng dẫn</a></li>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="admin.html">Admin</a></li>
-                        <li><a href="#">Báo lỗi</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Đăng ký nhận tin</h4>
-                    <p>Nhận thông báo khi có phần mềm mới.</p>
-                    <form class="newsletter" onsubmit="event.preventDefault(); Utils.showToast('Đăng ký thành công!');">
-                        <input type="email" placeholder="Email của bạn" required>
-                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 TechTools. Made with <i class="fas fa-heart"></i> in Vietnam</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Download Modal -->
-    <div class="modal" id="downloadModal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <div class="modal-icon"><i class="fas fa-cloud-download-alt"></i></div>
-            <h3 id="modalTitle">Đang chuẩn bị tải...</h3>
-            <p id="modalDesc">Vui lòng chờ trong giây lát</p>
-            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        </div>
-    </div>
 
     <script src="js/config.js"></script>
-    <script src="js/main.js"></script>
+    <script>
+        let currentUser = null;
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userStr = localStorage.getItem('techtools_user');
+            if (userStr) currentUser = JSON.parse(userStr);
+            renderAuthMenu();
+            loadStats();
+            loadWebApps();
+            loadSoftware();
+        });
+
+        function renderAuthMenu() {
+            const container = document.getElementById('authContainer');
+            if (currentUser) {
+                container.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="color:var(--primary); font-weight:600; font-size:13px;"><i class="fas fa-crown"></i> ${currentUser.role.toUpperCase()}</span>
+                        <span style="color:white; font-size:14px;">Chào, ${currentUser.fullname}</span>
+                        <button onclick="logout()" class="btn btn-secondary" style="padding:8px 12px;"><i class="fas fa-sign-out-alt"></i></button>
+                    </div>`;
+            } else {
+                container.innerHTML = `<a href="login.html" class="btn btn-primary" style="padding:10px 20px;">Đăng nhập</a>`;
+            }
+        }
+
+        window.logout = () => { localStorage.removeItem('techtools_user'); window.location.reload(); };
+
+        async function loadStats() {
+            try {
+                const stats = await API.get('stats');
+                document.getElementById('heroStats').innerHTML = `
+                    <div class="stat-item"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-info"><h3>${stats.totalSoftware}</h3><p>Phần mềm</p></div></div>
+                    <div class="stat-item"><div class="stat-icon"><i class="fas fa-download"></i></div><div class="stat-info"><h3>${Utils.formatNumber(stats.totalDownloads)}</h3><p>Lượt tải</p></div></div>`;
+            } catch (e) {}
+        }
+
+        async function loadWebApps() {
+            try {
+                const role = currentUser ? currentUser.role : '';
+                const apps = await API.get('getWebApps', { role: role });
+                document.getElementById('webAppGrid').innerHTML = apps.length ? apps.map(app => `
+                    <div class="software-card" onclick="window.open('${app.html_file}', '_blank')" style="cursor: pointer;">
+                        <div class="software-icon" style="background: var(--gradient);">
+                            ${app.icon_url ? `<img src="${app.icon_url}" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">` : `<i class="fas fa-globe"></i>`}
+                        </div>
+                        <h3 class="software-name">${Utils.escapeHtml(app.name)}</h3>
+                        <p class="software-desc">Chạy trực tiếp trên trình duyệt</p>
+                        <div class="software-meta" style="border:none; padding:0;"><div class="meta-item"><i class="fas fa-lock" style="color:${app.permission === 'all' ? '#22c55e' : '#fbbf24'};"></i> ${app.permission === 'all' ? 'Công khai' : app.permission.toUpperCase()}</div></div>
+                    </div>`).join('') : '<p style="color:var(--text-muted);">Chưa có ứng dụng web nào.</p>';
+            } catch (e) {}
+        }
+
+        async function loadSoftware() {
+            try {
+                const data = await API.get('list', { limit: 8, sort: 'downloads' });
+                document.getElementById('softwareGrid').innerHTML = data.items.map(item => `
+                    <div class="software-card">
+                        <div class="software-icon" style="background:${Utils.getColorForCategory(item.category)};">
+                            ${item.icon_url ? `<img src="${item.icon_url}" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">` : `<i class="fas ${Utils.getIconForCategory(item.category)}"></i>`}
+                        </div>
+                        <h3 class="software-name">${Utils.escapeHtml(item.name)}</h3>
+                        <span class="software-version">${item.version}</span>
+                        <p class="software-desc">${Utils.escapeHtml(item.description)}</p>
+                        <div class="software-meta">
+                            <div class="meta-item"><i class="fas fa-download"></i>${Utils.formatNumber(Number(item.downloads))}</div>
+                            <div class="meta-item"><i class="fas fa-star" style="color:#fbbf24;"></i>${Number(item.rating_avg).toFixed(1)}</div>
+                        </div>
+                        <a href="detail.html?id=${item.id}" class="download-btn" style="text-decoration:none;">Xem chi tiết</a>
+                    </div>`).join('');
+            } catch (e) {}
+        }
+    </script>
 </body>
 </html>
